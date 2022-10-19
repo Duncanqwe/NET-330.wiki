@@ -21,3 +21,39 @@ TFTP leave at 0.0.0.0
 >* On East-Core-Switch, go into the interface configuration for FacStaff VLAN 100 (config t, interface vlan 100)
 *> Use `ip helper-address (ip address)` to provide the IP address of the DHCP server
 >* Repeat steps for each user vlan
+### How to configure Static NAT
+* On router 1
+>* `R1(config)#interface fastethernet 0/0`
+>* `R1(config-if)#ip address 10.0.0.1 255.0.0.0`
+>* `R1(config-if)#no shutdown`
+>* `R1(config-if)#exit`
+>* `R1(config)#interface serial 0/0/0`
+>* `R1(config-if)#ip address 20.0.0.2 255.0.0.0`
+>* `R1(config-if)#no shutdown`
+>* `R1(config-if)#exit`
+* On router 2
+>* `R0(config)#interface fastethernet 0/0`
+>* `R0(config-if)#ip address 30.0.0.1 255.0.0.0`
+>* `R0(config-if)#no shutdown`
+>* `R0(config-if)#exit`
+>* `R0(config)#interface serial 0/0/0`
+>* `R0(config-if)#ip address 20.0.0.1 255.0.0.0`
+>* `R0(config-if)#clock rate 64000`
+>* `R0(config-if)#bandwidth 64`
+>* `R0(config-if)#no shutdown`
+>* `R0(config-if)#exit`
+* Now configure routing
+* On router 1
+>* `R1(config)#ip route 30.0.0.0 255.0.0.0 20.0.0.1`
+* On router 0
+>* `R0(config)#ip route 50.0.0.0 255.0.0.0 20.0.0.2`
+*Now configure static route
+* On router 1
+>* `R1(config)#interface fastEthernet 0/0`
+>* `R1(config-if)#ip nat inside`
+>* `R1(config-if)#exit`
+>* `R1(config)#interface serial 0/0/0`
+>* `R1(config-if)#ip nat outside`
+>* `R1(config-if)#exit`
+* Finally create the static route
+>* `R1(config)#ip nat inside source static 10.0.0.2 50.0.0.1`
