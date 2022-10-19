@@ -47,7 +47,7 @@ TFTP leave at 0.0.0.0
 >* `R1(config)#ip route 30.0.0.0 255.0.0.0 20.0.0.1`
 * On router 0
 >* `R0(config)#ip route 50.0.0.0 255.0.0.0 20.0.0.2`
-*Now configure static route
+* Now configure static route
 * On router 1
 >* `R1(config)#interface fastEthernet 0/0`
 >* `R1(config-if)#ip nat inside`
