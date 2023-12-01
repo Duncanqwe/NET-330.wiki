@@ -62,3 +62,135 @@ TFTP leave at 0.0.0.0
 >* `R0(config)#access-list 1 permit 192.168.0.0 0.0.0.255`
 >* `R0(config)#ip nat inside source list 1 pool test overload`
 >* `R1#show ip nat translations`
+
+# Setting up OSPF
+
+Packtracer Network:
+![image](https://github.com/Duncanqwe/NET-330/assets/70866959/b62971dd-1c37-4b31-842c-44079910e160)
+
+## Subnet
+| Name | Address | Subnet Mask | Cidr | Default Gateway | Router as Gateway |
+| Border Router 1 to Data Center Router 3 | 10.26.1.0 | 255.255.255.248 | 10.26.20.0 | /29 | 10.26.1.1 | Border |
+| East Router 2 to Data Center Router 3 | 10.26.1.20 | 255.255.255.252 | 10.26.20.0 | /30 | 10.26.1.21 | East Router |
+| West Router 4 to Data Center Router 3 | 10.26.1.32 | 255.255.255.252 | 10.26.20.0 | /30 | 10.26.1.33 | Data Center Router |
+| East | 10.26.20.0 | 255.255.255.0 | 10.26.20.0 | /24 | 10.26.20.1 | East Router |
+| West | 10.26.40.0 | 255.255.255.0 | 10.26.20.0 | /24 | 10.26.40.1 | West Router |
+
+## Configuration
+
+### Border Router (Network 1):
+```
+enable
+config t
+hostname Ethan-Border-Router1
+interface GigabitEthernet 0/0
+no shutdown
+ip address 10.8.1.1 255.255.255.248
+exit
+router ospf 1
+network 10.26.1.0 0.0.0.7 area 0
+exit
+exit
+copy run start
+```
+
+### East Router (Network 2)
+```
+enable
+config t
+hostname Ethan-East-Router2
+interface GigabitEthernet 0/0
+no shutdown
+ip address 10.26.1.21 255.255.255.252
+exit
+interface GigabitEthernet 0/1
+no shutdown
+ip address 10.26.20.1 255.255.255.0
+router ospf 1
+network 10.26.1.20 0.0.0.3 area 0
+network 10.26.20.0 0.0.0.255 area 0
+exit
+exit
+copy run start
+```
+
+Data Center (Network 3)
+```
+enable
+config t
+hostname Ethan-DataCenter-Router3
+interface GigabitEthernet 0/0
+no shutdown
+ip address 10.26.1.22 255.255.255.252
+exit
+interface GigabitEthernet 0/1
+no shutdown
+ip address 10.26.1.33 255.255.255.252
+exit
+interface GigabitEthernet 0/2
+no shutdown
+ip address 10.26.1.2 255.255.255.248
+exit
+router ospf 1
+network 10.26.1.0 0.0.0.7 area 0
+network 10.26.1.32 0.0.0.3 area 0
+network 10.26.1.20 0.0.0.3 area 0
+exit
+exit
+copy run start
+```
+
+West Router (Network 4)
+```
+enable
+config t
+hostname Ethan-West-Router4
+interface GigabitEthernet 0/0
+no shutdown
+ip address 10.26.1.34 255.255.255.252
+exit
+interface GigabitEthernet 0/1
+no shutdown
+ip address 10.26.40.1 255.255.255.0
+exit
+router ospf 1
+network 10.26.1.32 0.0.0.3 area 0
+network 10.26.40.0 0.0.0.255 area 0
+exit
+exit
+copy run start
+```
+
+# Setting up OSPF Auth
+
+Border Router, East Router, West Router:
+```
+enable 
+config t 
+interface GigabitEthernet 0/0 
+ip ospf message-digest-key 1 md5 testing 
+ip ospf authentication message-digest
+exit
+exit
+copy run start
+```
+
+Data Center:
+```
+enable 
+config t 
+interface GigabitEthernet 0/0 
+ip ospf message-digest-key 1 md5 testing 
+ip ospf authentication message-digest 
+exit
+interface GigabitEthernet 0/1 
+ip ospf message-digest-key 1 md5 testing 
+ip ospf authentication message-digest 
+exit
+interface GigabitEthernet 0/2 
+ip ospf message-digest-key 1 md5 testing 
+ip ospf authentication message-digest
+exit
+exit
+copy run start
+```
