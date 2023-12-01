@@ -66,7 +66,7 @@ TFTP leave at 0.0.0.0
 # Setting up OSPF
 
 Packtracer Network:
-![image](https://github.com/Duncanqwe/NET-330/assets/70866959/b62971dd-1c37-4b31-842c-44079910e160)
+![image](https://github.com/Duncanqwe/NET-330/assets/70866959/7163007f-3888-48ac-a24b-98dc17a148a4)
 
 ## Subnet
 | Name | Address | Subnet Mask | Cidr | Default Gateway | Router as Gateway |
