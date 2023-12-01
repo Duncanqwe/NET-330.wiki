@@ -70,7 +70,7 @@ Packtracer Network:
 
 ## Subnet
 | Name | Address | Subnet Mask | Cidr | Default Gateway | Router as Gateway |
-| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| ---------------------- | ---------- | ---------- | ------ | ---------- | --------------- |
 | Border Router 1 to Data Center Router 3 | 10.26.1.0 | 255.255.255.248 | 10.26.20.0 | /29 | 10.26.1.1 | Border |
 | East Router 2 to Data Center Router 3 | 10.26.1.20 | 255.255.255.252 | 10.26.20.0 | /30 | 10.26.1.21 | East Router |
 | West Router 4 to Data Center Router 3 | 10.26.1.32 | 255.255.255.252 | 10.26.20.0 | /30 | 10.26.1.33 | Data Center Router |
