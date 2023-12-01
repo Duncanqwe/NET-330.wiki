@@ -1,4 +1,4 @@
-# Lab 9-1: Build a Network Challenge - 1
+# 9-1 Build-a-Network: Challenge 1
 
 The network this is based off of:
 ![image](https://github.com/Duncanqwe/NET-330/assets/70866959/02b7ac67-caf5-462c-8f39-766eadbf4a15)
