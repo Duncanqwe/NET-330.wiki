@@ -121,31 +121,11 @@ Customer:
 
 ## Router Configurations:
 
-### Vermont-ISP
-```
-enable
-config t
-hostname vermont-router
-interface FastEthernet 0/0
-ip address 192.168.1.1 255.255.255.252
-no shutdown
-interface FastEthernet 0/1
-ip address 192.168.2.1 255.255.255.252
-no shutdown
-router bgp 1010
-neighbor 192.168.2.2 remote-as 3033
-neighbor 192.168.1.2 remote-as 2054
-network 192.168.1.0 mask 255.255.255.252
-exit
-exit
-copy run start
-```
-
 ### BTV-Router
 ```
 enable
 config t
-hostname btv-router
+hostname BTV-Router
 interface FastEthernet 0/1
 ip address 192.168.2.2 255.255.255.252
 no shutdown
@@ -173,7 +153,7 @@ copy run start
 ```
 enable
 config t
-hostname btv-multiplayer-switch
+hostname BTV-Multilayer-Switch
 vlan 5
 name users
 vlan 6
@@ -209,7 +189,7 @@ copy run start
 ```
 enable
 config t
-hostname mtl-router
+hostname MTL-Router
 interface FastEthernet 0/0
 ip address 172.16.20.1 255.255.255.0
 no shutdown
@@ -225,12 +205,31 @@ exit
 exit
 copy run start
 ```
+### Vermont-ISP
+```
+enable
+config t
+hostname Vermont-Router
+interface FastEthernet 0/0
+ip address 192.168.1.1 255.255.255.252
+no shutdown
+interface FastEthernet 0/1
+ip address 192.168.2.1 255.255.255.252
+no shutdown
+router bgp 1010
+neighbor 192.168.2.2 remote-as 3033
+neighbor 192.168.1.2 remote-as 2054
+network 192.168.1.0 mask 255.255.255.252
+exit
+exit
+copy run start
+```
 
 ### Pacific-ISP
 ```
 enable
 config t
-hostname pacific-router
+hostname Pacific-Router
 interface FastEthernet 0/0
 ip address 192.168.1.2 255.255.255.252
 no shutdown
@@ -255,7 +254,7 @@ copy run start
 ```
 enable
 config t
-hostname customer-router
+hostname Customer-Router
 interface FastEthernet 0/0
 ip address 10.200.24.1 255.255.255.0
 no shutdown
@@ -274,7 +273,7 @@ copy run start
 ```
 enable
 config t
-hostname partner-router
+hostname Partner-Router
 interface FastEthernet 0/0
 ip address 192.168.3.2 255.255.255.252
 no shutdown
