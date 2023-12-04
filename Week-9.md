@@ -90,6 +90,9 @@ copy run start
 
 # 9-2 Build a Network Challenge 2- BGP
 
+The network this is based off of:
+![image](https://github.com/Duncanqwe/NET-330/assets/70866959/fafa38a2-6882-4261-908f-0ca9d6969888)
+
 ### Subnet Tables
 
 Burlington:
