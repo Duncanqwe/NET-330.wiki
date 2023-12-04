@@ -111,7 +111,7 @@ Burlington:
 Customer:
 | Name | Network Address | Subnet | Cidr | Gateways |
 | -- | -- | -- | -- | -- |
-​| Customer | 10.200.24.0 | 255.255.255.0​ | /24 | ​10.200.24.1 |
+​|Customer | 10.200.24.0 | 255.255.255.0​ | /24 | ​10.200.24.1 |
 
 
 | Name | Network Address | Subnet | Cidr | Gateways |
