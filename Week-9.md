@@ -101,6 +101,13 @@ Burlington:
 | BTV Data Ctr | 172.16.6.0 | 255.255.255.0 | /24 | 172.16.6.1  |
 | MTL Net | 172.16.20.0 | 255.255.255.0 | /24 | 172.16.20.1 |
 
+| Name | Network Address | Subnet | Cidr | Gateways |
+| -- | -- | -- | -- | -- |
+| Vermont to BTV | 192.168.2.0 | 255.255.255.252 | /30 | 192.168.2.1 |
+| Vermont to Pacific | 192.168.1.0 | 255.255.255.252 | /30 | 192.168.1.1 |
+| Pacific to Partner | 192.168.3.0 | 255.255.255.252 | /30 | 192.168.3.1 |
+| Pacific to Customer | 192.168.4.0 | 255.255.255.252 | /30 | 192.168.4.1 |
+
 Customer:
 | Name | Network Address | Subnet | Cidr | Gateways |
 | -- | -- | -- | -- | -- |
@@ -110,14 +117,6 @@ Customer:
 | Name | Network Address | Subnet | Cidr | Gateways |
 | -- | -- | -- | -- | -- |
 | Partner | 10.15.6.0 | 255.255.255.0 | /24 | 10.15.6.1|
-
-
-| Name | Network Address | Subnet | Cidr | Gateways |
-| -- | -- | -- | -- | -- |
-| Vermont to BTV | 192.168.2.0 | 255.255.255.252 | /30 | 192.168.2.1 |
-| Vermont to Pacific | 192.168.1.0 | 255.255.255.252 | /30 | 192.168.1.1 |
-| Pacific to Partner | 192.168.3.0 | 255.255.255.252 | /30 | 192.168.3.1 |
-| Pacific to Customer | 192.168.4.0 | 255.255.255.252 | /30 | 192.168.4.1 |
 
 ## Router Configurations:
 
