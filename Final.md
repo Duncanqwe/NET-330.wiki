@@ -186,3 +186,88 @@ exit
 write memory
 exit
 ```
+# Main Campus
+## Main Campus Distribution Routers/Switches
+```
+enable
+configure terminal
+vlan 10
+name Backbone
+exit
+interface vlan 10
+ip address 172.16.0.1 255.255.255.128
+no shutdown
+exit
+
+vlan 20
+name Clinic
+exit
+interface vlan 20
+ip address 172.16.0.129 255.255.252.0
+no shutdown
+exit
+
+vlan 30
+name Guest
+exit
+interface vlan 30
+ip address 172.16.4.1 255.255.252.0
+no shutdown
+exit
+
+vlan 40
+name Building-Control
+exit
+interface vlan 40
+ip address 172.16.8.1 255.255.254.0
+no shutdown
+exit
+
+vlan 50
+name Psych
+exit
+interface vlan 50
+ip address 172.16.10.1 255.255.255.0
+no shutdown
+exit
+
+vlan 60
+name Counseling
+exit
+interface vlan 60
+ip address 172.16.11.1 255.255.255.0
+no shutdown
+exit
+
+vlan 70
+name Prod-Servers
+exit
+interface vlan 70
+ip address 172.16.12.1 255.255.255.0
+no shutdown
+exit
+
+vlan 80
+name Dev-Servers
+exit
+interface vlan 80
+ip address 172.16.13.1 255.255.255.0
+no shutdown
+exit
+
+vlan 90
+name Health-Records
+exit
+interface vlan 90
+ip address 172.16.14.1 255.255.255.0
+no shutdown
+exit
+
+interface range FastEthernet0/1 - 4
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,50,60,70,80,90
+exit
+exit
+write memory
+exit
+```
