@@ -150,6 +150,8 @@ exit
 write memory
 exit
 ```
+## South and North Distribution Switch
+```
 enable
 configure terminal
 vlan 100
