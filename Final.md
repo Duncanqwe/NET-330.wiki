@@ -19,8 +19,7 @@
 | 140     | North-Guest           | 172.16.19.0/24           | 255.255.255.0        | 172.16.19.1                  | 172.16.19.2 - 172.16.19.254       |
 | 150     | North-Building-Control| 172.16.20.0/24           | 255.255.255.0        | 172.16.20.1                  | 172.16.20.2 - 172.16.20.254       |
 
-## Main Campus
-### VLAN Configurations:
+## VLAN Configurations:
 ```
 vlan 10
 name Backbone
@@ -141,147 +140,47 @@ interface vlan 150
 ip address 172.16.20.1 255.255.255.0
 no shutdown
 exit
-
-(Configure trunk ports)
-
-Switch(config)# interface range FastEthernet0/1 - 4
-Switch(config-if-range)# switchport mode trunk
-Switch(config-if-range)# switchport trunk allowed vlan 10,20,30,40,50,60,70,80,90
-Switch(config-if-range)# exit
-
-(Configure other interfaces as necessary)
-
-Switch(config)# exit
-Switch# write memory
-Switch# exit
 ```
-### Main Campus Border Router (Cisco 2911):
 ```
-interface [ISP Interface]
-ip address [ISP Assigned IP] [ISP Assigned Subnet Mask]
-no shutdown
-
-interface [Internal Interface]
-ip address 152.16.10.1 255.255.255.0
-no shutdown
-```
-### Main Campus Core Switch (Cisco 2960):
-```
-vlan 10
-name Backbone
-
-interface vlan 10
-ip address 172.16.0.1 255.255.255.128
-no shutdown
-
-(Repeat for VLANs 20, 30, 40, 50, 60, 70, 80, 90)
-
-interface [Interface to West Distribution Switch]
+interface range FastEthernet0/1 - 4
 switchport mode trunk
-switchport trunk allowed vlan add 10,20,30,40,50,60,70,80,90
-
-interface [Interface to Central Distribution Switch]
-switchport mode trunk
-switchport trunk allowed vlan add 10,20,30,40,50,60,70,80,90
-
-interface [Interface to East Distribution Switch]
-switchport mode trunk
-switchport trunk allowed vlan add 10,20,30,40,50,60,70,80,90
+switchport trunk allowed vlan 10,20,30,40,50,60,70,80,90
+exit
+exit
+write memory
+exit
 ```
-## Main Campus Distribution Switches (Cisco 3560):
-### For West Distribution:
-```
-vlan 60
-name Counseling
-
-interface vlan 60
-ip address 172.16.11.1 255.255.255.0
-no shutdown
-
-(Repeat for VLANs 10, 20, 30, 40 but do not configure VLANs 50, 70, 80, 90 which are not present in West)
-
-interface [Trunk Port to Core Switch]
-switchport mode trunk
-switchport trunk allowed vlan add 10,20,30,40,60
-```
-### For Central Distribution:
-```
-vlan 70
-name Prod-Servers
-
-interface vlan 70
-ip address 172.16.12.1 255.255.255.0
-no shutdown
-
-(Repeat for VLANs 10, 20, 30, 40, 80, 90)
-
-interface [Trunk Port to Core Switch]
-switchport mode trunk
-switchport trunk allowed vlan add 10,20,30,40,70,80,90
-```
-### For East Distribution:
-```
-vlan 50
-name Psych
-
-interface vlan 50
-ip address 172.16.10.1 255.255.255.0
-no shutdown
-
-(Repeat for VLANs 10, 20, 30, 40 but do not configure VLANs 60, 70, 80, 90 which are not present in East)
-
-interface [Trunk Port to Core Switch]
-switchport mode trunk
-switchport trunk allowed vlan add 10,20,30,40,50
-```
-###Edge Switches (Cisco 2960):
-```
-vlan [VLAN ID]
-name [VLAN Name]
-
-interface [Access Port]
-switchport mode access
-switchport access vlan [VLAN ID]
-
-interface [Trunk Port to Distribution Switch]
-switchport mode trunk
-switchport trunk allowed vlan add [VLAN List]
-```
-### Community Hospital South Border/Distribution Router (Cisco 3560):
-```
-interface [WAN Interface]
-ip address 212.232.16.1 255.255.255.0
-no shutdown
-
+enable
+configure terminal
 vlan 100
 name South-Clinic
-
+exit
 interface vlan 100
 ip address 172.16.15.1 255.255.255.0
 no shutdown
+exit
 
-(Repeat for VLANs 110, 120)
-
-interface [Trunk Port to Edge Switch]
-switchport mode trunk
-switchport trunk allowed vlan add 100,110,120
-```
-### Community Hospital North Border/Distribution Router (Cisco 3560):
-```
-interface [WAN Interface]
-ip address 89.25.202.1 255.255.255.0
+vlan 110
+name South-Guest
+exit
+interface vlan 110
+ip address 172.16.16.1 255.255.255.0
 no shutdown
+exit
 
-vlan 130
-name North-Clinic
-
-interface vlan 130
-ip address 172.16.18.1 255.255.255.0
+vlan 120
+name South-Building-Control
+exit
+interface vlan 120
+ip address 172.16.17.1 255.255.255.0
 no shutdown
+exit
 
-(Repeat for VLANs 140, 150)
-
-interface [Trunk Port to Edge Switch]
+interface FastEthernet0/1
 switchport mode trunk
-switchport trunk allowed vlan add 130,140,150
+switchport trunk allowed vlan 100,110,120
+exit
+exit
+write memory
+exit
 ```
