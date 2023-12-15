@@ -141,7 +141,6 @@ ip address 172.16.20.1 255.255.255.0
 no shutdown
 exit
 ```
-# Main Campus
 ## Main Campus Distribution Routers/Switches
 ```
 enable
@@ -226,7 +225,7 @@ exit
 write memory
 exit
 ```
-## Configuration for South Edge Switch (Cisco 2960):
+## South Edge Switch):
 ```
 enable
 configure terminal
@@ -263,7 +262,7 @@ exit
 write memory
 exit
 ```
-## Configuration for North Edge Switch (Cisco 2960):
+## North Edge Switch:
 ```
 enable
 configure terminal
