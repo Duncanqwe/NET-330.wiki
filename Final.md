@@ -271,3 +271,77 @@ exit
 write memory
 exit
 ```
+## Configuration for South Edge Switch (Cisco 2960):
+```
+enable
+configure terminal
+vlan 100
+name South-Clinic
+exit
+interface vlan 100
+ip address 172.16.15.1 255.255.255.0
+no shutdown
+exit
+
+vlan 110
+name South-Guest
+exit
+interface vlan 110
+ip address 172.16.16.1 255.255.255.0
+no shutdown
+exit
+
+vlan 120
+name South-Building-Control
+exit
+interface vlan 120
+ip address 172.16.17.1 255.255.255.0
+no shutdown
+exit
+
+interface FastEthernet0/1
+switchport mode trunk
+switchport trunk allowed vlan 100,110,120
+no shutdown
+exit
+exit
+write memory
+exit
+```
+## Configuration for North Edge Switch (Cisco 2960):
+```
+enable
+configure terminal
+vlan 130
+name North-Clinic
+exit
+interface vlan 130
+ip address 172.16.18.1 255.255.255.0
+no shutdown
+exit
+
+vlan 140
+name North-Guest
+exit
+interface vlan 140
+ip address 172.16.19.1 255.255.255.0
+no shutdown
+exit
+
+vlan 150
+name North-Building-Control
+exit
+interface vlan 150
+ip address 172.16.20.1 255.255.255.0
+no shutdown
+exit
+
+interface FastEthernet0/1
+switchport mode trunk
+switchport trunk allowed vlan 130,140,150
+no shutdown
+exit
+exit
+write memory
+exit
+```
