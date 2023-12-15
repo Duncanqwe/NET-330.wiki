@@ -141,42 +141,6 @@ ip address 172.16.20.1 255.255.255.0
 no shutdown
 exit
 ```
-## South and North Distribution Switch
-```
-enable
-configure terminal
-vlan 100
-name South-Clinic
-exit
-interface vlan 100
-ip address 172.16.15.1 255.255.255.0
-no shutdown
-exit
-
-vlan 110
-name South-Guest
-exit
-interface vlan 110
-ip address 172.16.16.1 255.255.255.0
-no shutdown
-exit
-
-vlan 120
-name South-Building-Control
-exit
-interface vlan 120
-ip address 172.16.17.1 255.255.255.0
-no shutdown
-exit
-
-interface FastEthernet0/1
-switchport mode trunk
-switchport trunk allowed vlan 100,110,120
-exit
-exit
-write memory
-exit
-```
 # Main Campus
 ## Main Campus Distribution Routers/Switches
 ```
@@ -331,6 +295,42 @@ interface FastEthernet0/1
 switchport mode trunk
 switchport trunk allowed vlan 130,140,150
 no shutdown
+exit
+exit
+write memory
+exit
+```
+## South and North Distribution Switch
+```
+enable
+configure terminal
+vlan 100
+name South-Clinic
+exit
+interface vlan 100
+ip address 172.16.15.1 255.255.255.0
+no shutdown
+exit
+
+vlan 110
+name South-Guest
+exit
+interface vlan 110
+ip address 172.16.16.1 255.255.255.0
+no shutdown
+exit
+
+vlan 120
+name South-Building-Control
+exit
+interface vlan 120
+ip address 172.16.17.1 255.255.255.0
+no shutdown
+exit
+
+interface FastEthernet0/1
+switchport mode trunk
+switchport trunk allowed vlan 100,110,120
 exit
 exit
 write memory
