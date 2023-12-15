@@ -141,15 +141,6 @@ ip address 172.16.20.1 255.255.255.0
 no shutdown
 exit
 ```
-```
-interface range FastEthernet0/1 - 4
-switchport mode trunk
-switchport trunk allowed vlan 10,20,30,40,50,60,70,80,90
-exit
-exit
-write memory
-exit
-```
 ## South and North Distribution Switch
 ```
 enable
