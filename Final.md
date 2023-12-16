@@ -141,6 +141,38 @@ ip address 172.16.20.1 255.255.255.0
 no shutdown
 exit
 ```
+## Main Campus Computers
+### Counseling West
+```
+172.16.11.1
+172.16.11.2 
+255.255.255.0 
+```
+### Clinic West
+```
+172.16.0.129
+172.16.0.130 
+255.255.252.0 
+```
+### Clinic Central
+```
+172.16.0.129
+172.16.0.131 
+255.255.252.0
+```
+### Production Data Center
+```
+172.16.12.1
+172.16.12.2
+255.255.255.0
+```
+### Psych East
+```
+172.16.10.1
+172.16.10.2
+255.255.255.0
+```
+
 ## Main Campus Distribution Routers/Switches
 ```
 enable
